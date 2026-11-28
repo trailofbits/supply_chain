@@ -187,13 +187,6 @@ mod tests {
         );
     }
 
-    #[cfg_attr(
-        dylint_lib = "supplementary",
-        allow(
-            non_thread_safe_call_in_test,
-            reason = "the snapshot is written to a temporary directory"
-        )
-    )]
     #[test]
     fn check_impl_reports_mismatched_snapshot() {
         let tempdir = tempfile::tempdir().unwrap();
